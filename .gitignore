@@ -1,0 +1,57 @@
+# Daten (nicht im Git; Rohdaten unveränderlich, siehe docs/runbooks)
+/data/
+!/data/.gitkeep
+# Tool-Caches, venv, Python-Installationen (alles projektlokal)
+/.cache/
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+# Geheimnisse
+.env
+.env.*
+!.env.example
+# Generierte Berichte (reproduzierbar per make report)
+/reports/*
+!/reports/.gitkeep
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+.tox/
+# Modelle, Binaries, große Daten
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.h5
+*.ckpt
+*.bin
+*.npy
+*.npz
+*.zip
+*.tar.gz
+# Laufdaten / Logs
+*.log
+logs/
+# Lokale Editor- und Shell-Einstellungen
+.mcp.json
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+.bash_history
+.zsh_history
+.python_history
+.lesshst
+.streamlit/secrets.toml
+# Projektplan, Forschungsdokumente, Versuchszähler: nur lokal
+/PLAN.md
+/docs/
+/experiments/
+/notebooks/

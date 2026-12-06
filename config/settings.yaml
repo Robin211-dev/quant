@@ -1,0 +1,23 @@
+data_dir: data
+ledger_path: experiments/ledger.jsonl
+reports_dir: reports
+# Hold-out: Daten ab diesem Datum werden bis Ende M4 von keiner Auswertung angefasst.
+holdout_start: "2024-12-01"
+fetch:
+  min_interval_seconds: 2.0      # Abstand zwischen Anfragen an yfinance
+  max_retries: 4
+  backoff_base_seconds: 30       # exponentiell: 30, 60, 120, 240
+random_seed: 20261205
+n_jobs: 8                       # von 16 Threads, Desktop bleibt nutzbar
+
+overview:
+  default_top_n: 5            # Anzahl im Ranking (in App/CLI überschreibbar)
+  default_criterion: vol_forecast_low
+paper:
+  start_cash_eur: 1000
+  fractional_shares: true
+  live_quote_cache_seconds: 60
+  journal_dir: data/paper    # nicht im Git (persönliche Simulationsdaten)
+  broker_profiles:           # fee_fixed_eur null = Gebühr laut costs.yaml
+    standard: {label: "Standard (Gebühr laut costs.yaml)", fee_fixed_eur: null}
+    zero_fee: {label: "Ohne Ordergebühr (nur Spread/Slippage)", fee_fixed_eur: 0.0}

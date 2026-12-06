@@ -1,0 +1,18 @@
+# Nächtliches Daten-Update für das quant-Projekt (systemd-User-Unit).
+# NICHT automatisch aktiviert – Installation siehe README.md, Abschnitt „Automatisierung".
+[Unit]
+Description=quant: Daten-Update (yfinance, ratenbegrenzt) und Qualitätsbericht
+Documentation=file://%h/Documents/projects/quant/README.md
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Documents/projects/quant
+ExecStart=/usr/bin/make update
+# Desktop bleibt nutzbar
+Nice=19
+CPUSchedulingPolicy=batch
+IOSchedulingClass=idle
+# Ein hängender Abruf darf nicht ewig laufen
+TimeoutStartSec=45min

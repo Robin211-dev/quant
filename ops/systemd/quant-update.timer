@@ -1,0 +1,13 @@
+# Startet quant-update.service täglich morgens. 07:00 Ortszeit: Der Vortag ist an allen
+# Börsen abgeschlossen. Der Tagesbalken des Abrufdatums (UTC) wird ohnehin verworfen.
+# Persistent=true holt einen verpassten Lauf nach, wenn der Rechner aus war.
+[Unit]
+Description=quant: tägliches Daten-Update
+
+[Timer]
+OnCalendar=*-*-* 07:00
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

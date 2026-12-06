@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# uv immer mit projektlokalen Caches/Installationen aufrufen (nichts im Home-Verzeichnis anlegen).
+# Direkter Aufruf von .cache/tools/bin/uv ist verboten – er schreibt sonst ins Home-Verzeichnis.
+set -euo pipefail
+PROJECT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export UV_CACHE_DIR="$PROJECT/.cache/uv"
+export UV_PYTHON_INSTALL_DIR="$PROJECT/.cache/uv-python"
+export UV_PYTHON_BIN_DIR="$PROJECT/.cache/uv-python-bin"
+export UV_PYTHON_INSTALL_BIN=0
+export UV_PYTHON_PREFERENCE=only-managed
+export UV_TOOL_DIR="$PROJECT/.cache/uv-tools"
+export UV_TOOL_BIN_DIR="$PROJECT/.cache/uv-tools-bin"
+export UV_NO_CONFIG=1
+export PIP_CACHE_DIR="$PROJECT/.cache/pip"
+export XDG_CACHE_HOME="$PROJECT/.cache"
+export XDG_DATA_HOME="$PROJECT/.cache/xdg-data"
+export NUMBA_CACHE_DIR="$PROJECT/.cache/numba"
+export MPLCONFIGDIR="$PROJECT/.cache/mpl"
+export PYTHONHASHSEED=0
+REAL="$PROJECT/.cache/tools/bin/uv"
+if [ ! -x "$REAL" ]; then
+  python3 -m venv "$PROJECT/.cache/tools"
+  "$PROJECT/.cache/tools/bin/pip" install -q --no-cache-dir --disable-pip-version-check uv==0.13.13
+fi
+exec "$REAL" "$@"

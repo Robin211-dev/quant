@@ -1,0 +1,10 @@
+# Kostenmodell (Schätzwerte, NICHT gemessen – Sensitivität wird in Berichten gezeigt)
+# Alle Werte in Basispunkten (bps) je Seite (einmal pro Kauf oder Verkauf) auf den umgeschichteten Nominalwert.
+# Gesamtkosten je Trade-Seite = fee_bps + half_spread_bps + slippage_bps
+# Fixe Ordergebühren (z. B. 1 €) werden über portfolio_value in bps umgerechnet.
+portfolio_value_eur: 10000
+profiles:
+  us_etf:      {fee_fixed_eur: 1.0, half_spread_bps: 1.0, slippage_bps: 2.0}
+  xetra_etf:   {fee_fixed_eur: 1.0, half_spread_bps: 5.0, slippage_bps: 3.0}
+  us_largecap: {fee_fixed_eur: 1.0, half_spread_bps: 2.0, slippage_bps: 3.0}
+sensitivity_multipliers: [0.0, 1.0, 2.0, 4.0]   # 0 nur zur Einordnung, nie als Ergebnis berichtet

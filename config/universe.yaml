@@ -1,0 +1,50 @@
+# Universum – Begründung der Auswahl: PLAN.md
+# survivorship: none | low | high  (high = Ergebnisse optimistisch, siehe PLAN.md §6)
+start: "2000-01-01"
+source: yfinance
+groups:
+  us_etf:          # Hauptuniversum: lange Historie, breit gestreut
+    survivorship: low
+    cost_profile: us_etf
+    currency: USD
+    calendar: XNYS
+    symbols:
+      SPY: "S&P 500"
+      QQQ: "Nasdaq-100"
+      IWM: "Russell 2000"
+      EFA: "MSCI EAFE (Industrieländer ex US)"
+      EEM: "MSCI Emerging Markets"
+      TLT: "US-Staatsanleihen 20+ J."
+      IEF: "US-Staatsanleihen 7-10 J."
+      GLD: "Gold"
+      VNQ: "US-REITs"
+  xetra_etf:       # Europäische Gegenprobe (kürzere Historie)
+    survivorship: low
+    cost_profile: xetra_etf
+    currency: EUR
+    calendar: XETR
+    symbols:
+      EXS1.DE: "iShares Core DAX UCITS"
+      EUNL.DE: "iShares Core MSCI World UCITS"
+      SXR8.DE: "iShares Core S&P 500 UCITS"
+  us_largecap:     # Einzelaktien: heute groß = Survivorship-Bias, Ergebnisse optimistisch
+    survivorship: high
+    cost_profile: us_largecap
+    currency: USD
+    calendar: XNYS
+    symbols:
+      AAPL: "Apple"
+      MSFT: "Microsoft"
+      AMZN: "Amazon"
+      GOOGL: "Alphabet A"
+      JPM: "JPMorgan Chase"
+      JNJ: "Johnson & Johnson"
+      XOM: "Exxon Mobil"
+      PG: "Procter & Gamble"
+      KO: "Coca-Cola"
+      WMT: "Walmart"
+
+# Hilfsreihen: nicht handelbar, nicht im Ranking, nicht in Forschungs-Panels.
+auxiliary:
+  EURUSD=X: "Wechselkurs EUR/USD (USD je 1 EUR) – Umrechnung für Paper-Trading/Übersicht"
+  ^IRX: "13-Wochen-US-T-Bill-Rendite (% p.a.) – Geldmarktzins für Flat-Phasen (USD)"
